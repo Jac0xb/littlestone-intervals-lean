@@ -23,7 +23,7 @@ project:
     - "Jacob (@Jac0xb)"
 
 classification:
-  arxiv: ["cs.LG", "math.CO", "stat.ML"]
+  arxiv: ["cs.LG", "math.CO"]
   msc2020: ["68Q32", "05D99", "91A46"]
 
 sources:
@@ -35,7 +35,7 @@ sources:
     authors: ["Miit Daga", "Swarna Priya Ramu"]
     year: 2026
     location: "https://arxiv.org/abs/2611.28727"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: >-
       Submitted November 21, 2026 (cs.LG, cross-listed cs.LO, stat.ML). Conjectures that a greedy
