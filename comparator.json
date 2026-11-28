@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LittlestoneIntervals.minimaxVal_thresholds",
+    "LittlestoneIntervals.minimaxVal_intervalsWithEmpty",
+    "LittlestoneIntervals.minimaxVal_intervalsNonEmpty",
+    "LittlestoneIntervals.intervals_calibration_five",
+    "LittlestoneIntervals.closedForm_pow2_sub_one"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

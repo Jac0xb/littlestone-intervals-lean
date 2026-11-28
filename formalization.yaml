@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Randomized Littlestone Dimension of Discrete Intervals (arXiv:2611.28727)"
+  description: >-
+    Complete end-to-end formalization proving the exact randomized Littlestone dimension
+    (Conjecture 31 of Daga-Ramu, arXiv:2611.28727, November 2026; definition and minimax recursion
+    from Filmus-Hanneke-Mehalel-Moran, COLT 2023) of discrete
+    intervals on {1, ..., m} for all m >= 1, under both conventions (with and without the empty
+    interval). Formalized directly from the finite game-tree minimax recurrence on Finset (Finset X)
+    using pure rational arithmetic and discrete dyadic layer-cake / Abel summation identities:
+    proves disjoint-domain product additivity (Lemma 1), the exact threshold formula T(m + 1)
+    (Theorem 1 / Lemma 2), the dyadic pow2-split tail counting formula (Lemma 3), the discrete
+    tail sum inequality (Lemma 4), pointwise monotonicity and margin bounds (Lemma 5), the exact
+    closed-form value for intervals with empty set (Theorem 2) and nonempty intervals (Theorem 3,
+    differing by exactly 2^{-m}), calibration at m = 5 (Theorem 4: 63/32 vs midpoint 61/32, and
+    31/16), and exact simplification at m = 2^p - 1 (Theorem 5: p - 2 * sum_{j=1}^p 2^{-2^j}).
+  authors:
+    - "Jacob (@Jac0xb)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jacob (@Jac0xb)"
+
+classification:
+  arxiv: ["cs.LG", "math.CO", "stat.ML"]
+  msc2020: ["68Q32", "05D99", "91A46"]
+
+sources:
+  - title: "Exact Randomized Littlestone Dimension of Discrete Intervals (arXiv:2611.28727)"
+    type: "original-proof"
+    relationship: "other"
+    note: "AI-assisted mathematical proof and Lean 4 formalization under human oversight."
+  - title: "How many mistakes does it take to learn an interval? Exact Littlestone dimensions of intervals and their unions"
+    authors: ["Miit Daga", "Swarna Priya Ramu"]
+    year: 2026
+    location: "https://arxiv.org/abs/2611.28727"
+    type: "preprint"
+    relationship: "background"
+    note: >-
+      Submitted November 21, 2026 (cs.LG, cross-listed cs.LO, stat.ML). Conjectures that a greedy
+      adversary's explicit closed-form expected mistake bound on discrete intervals is exact for
+      all m (confirmed in the preprint for m <= 70).
+  - title: "Optimal Prediction Using Expert Advice and Randomized Littlestone Dimension"
+    authors: ["Yuval Filmus", "Steve Hanneke", "Idan Mehalel", "Shay Moran"]
+    year: 2023
+    location: "https://proceedings.mlr.press/v195/filmus23a.html"
+    type: "paper"
+    relationship: "background"
+    note: "36th Annual Conference on Learning Theory (COLT 2023), PMLR Vol. 195. Establishes equivalence between minimax randomized expected mistake bound and randomized Littlestone dimension."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete end-to-end formalization on literal finite concept classes Finset (Finset X) and the
+    exact minimax game-tree recurrence minimaxVal (zero shortcuts in Challenge.lean, pure rational
+    arithmetic with no Real/MeasureTheory dependency): proves split-bijection invariance,
+    disjoint-domain product additivity (Lemma 1), exact randomized Littlestone dimension of
+    thresholds (Theorem 1), dyadic pow2-split and exact block-tree tail counting C_count (Lemma 3),
+    discrete Abel summation by parts and tail sum inequality (Lemma 4), monotonicity and margin
+    bounds (Lemma 5), full multiset Bellman optimality for both Phi and Phi_ne, block-interval
+    game reduction, exact closed-form minimax values for intervalsWithEmpty (Theorem 2) and
+    intervalsNonEmpty (Theorem 3), calibration at m = 5 (Theorem 4: 63/32 and 31/16), and exact
+    power-of-two formula at m = 2^p - 1 (Theorem 5).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted (LLM)"]
+      framework: "Automated theorem proving workflow"
+      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  notes: >-
+    Formalized in Lean 4.35.0 with Mathlib (8 Lean modules: Challenge, Solution,
+    LittlestoneIntervals, and LittlestoneIntervals/{Defs,Game,Counting,Bellman,Main}; 0 sorry
+    outside Challenge.lean, 0 native_decide, 0 set_option). Built cleanly via `lake build`
+    (1097 jobs, exit 0) and verified by `lake comparator --paranoid` across all 6 kernels (`Lean
+    paranoid`, `lean4lean` [10,124 decls], `nanoda`, `con-leche` [10,127 decls, --verified],
+    `con-ron` [10,127 decls, --verified], `Lean default`) with axioms strictly in
+    `{propext, Quot.sound, Classical.choice}`.
+
+fidelity:
+  divergences: >-
+    None known relative to the formalized finite game-tree minimax expected mistake recurrence
+    `minimaxVal` and discrete interval concept classes `intervalsWithEmpty` and `intervalsNonEmpty`
+    on Fin m (both conventions are proved simultaneously, differing by 2^{-m}).
+review:
+  status: "self-assessed"
+  reviewers: ["Jacob (@Jac0xb)"]
+  notes: >-
+    Definitions and closed-form values verified against the minimax recurrence and Conjecture 31 of
+    arXiv:2611.28727. Full Lean v4.35.0 build (1,097 jobs, exit 0, 0 warnings outside
+    Challenge.lean) and 6-kernel `lake comparator --paranoid` accepted (`Your solution is okay!`;
+    lean4lean 10,124 decls, con-leche/con-ron 10,127 decls --verified).
+alignment:
+  namespace: "LittlestoneIntervals"
+  statements:
+    - source: "Theorem 1 / Lemma 2: Exact randomized Littlestone dimension of m + 1 thresholds"
+      lean: "LittlestoneIntervals.minimaxVal_thresholds"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves minimaxVal (thresholds m) = thresholdVal (m + 1) for all m : Nat."
+    - source: "Theorem 2 (with empty interval, arXiv:2611.28727): Exact randomized Littlestone dimension of I_m for all m >= 1"
+      lean: "LittlestoneIntervals.minimaxVal_intervalsWithEmpty"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves minimaxVal (intervalsWithEmpty m) = closedForm m for all m >= 1."
+    - source: "Theorem 3 (nonempty intervals, arXiv:2611.28727): Exact randomized Littlestone dimension of I_m^{ne} for all m >= 1"
+      lean: "LittlestoneIntervals.minimaxVal_intervalsNonEmpty"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves minimaxVal (intervalsNonEmpty m) = closedForm m - (1 / 2) ^ m for all m >= 1."
+    - source: "Theorem 4 (Calibration at m = 5): Exact values 63/32 (with empty) and 31/16 (nonempty)"
+      lean: "LittlestoneIntervals.intervals_calibration_five"
+      module: "Challenge"
+      status: "proved"
+      note: "Certifies 63/32 > 61/32 (midpoint split) and 31/16 directly on intervalsWithEmpty 5 and intervalsNonEmpty 5."
+    - source: "Theorem 5 (Powers of Two): Exact simplification along m = 2^p - 1 for all p >= 1"
+      lean: "LittlestoneIntervals.closedForm_pow2_sub_one"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves closedForm (2 ^ p - 1) = p - 2 * sum_{j=1}^p (1 / 2) ^ (2 ^ j) for all p >= 1."
+
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron)."
