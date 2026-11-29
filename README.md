@@ -1,13 +1,14 @@
 # Exact Randomized Littlestone Dimension of Discrete Intervals $\mathrm{Int}_m$ (Daga–Ramu Conjecture 31)
 
-Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization proving the exact closed-form randomized Littlestone dimension (minimax expected mistake bound of Filmus–Hanneke–Mehalel–Moran, COLT 2023) of discrete intervals $\mathrm{Int}_m$ on $\{1, \dots, m\}$ for all $m \ge 1$, resolving Conjecture 31 of Miit Daga and Swarna Priya Ramu ([arXiv:2611.28727](https://arxiv.org/abs/2611.28727)) under both conventions (with and without the empty interval, differing by exactly $2^{-m}$). Formalized directly from the finite game-tree minimax recurrence using pure rational arithmetic.
+Mixed-origin Lean 4 (`v4.35.0` + Mathlib) formalization combining an independent proof/formalization of the threshold formula of Filmus–Hanneke–Mehalel–Moran (COLT 2023, `minimaxVal_thresholds`) with original proofs of Conjecture 31 of Miit Daga and Swarna Priya Ramu ([arXiv:2611.28727](https://arxiv.org/abs/2611.28727)) giving the exact closed-form randomized Littlestone dimension of discrete intervals $\mathrm{Int}_m$ on $\{1, \dots, m\}$ for all $m \ge 1$ under both conventions (with and without the empty interval, differing by exactly $2^{-m}$), formalized directly from the finite game-tree minimax recurrence using pure rational arithmetic.
+
+*Priority and ancillary checks:* Novelty is stated relative to Conjecture 31 in [arXiv:2611.28727](https://arxiv.org/abs/2611.28727) and the cited papers; broader priority across the wider literature is left open. An elementary $m = 5$ numerical check (`LittlestoneIntervals.intervals_calibration_five`) is retained as an ancillary check in `Solution` modules rather than a selected theorem in `comparator.json`.
 
 ## Exported Theorems (`Challenge.lean`)
 
 - `LittlestoneIntervals.minimaxVal_thresholds`
 - `LittlestoneIntervals.minimaxVal_intervalsWithEmpty`
 - `LittlestoneIntervals.minimaxVal_intervalsNonEmpty`
-- `LittlestoneIntervals.intervals_calibration_five`
 - `LittlestoneIntervals.closedForm_pow2_sub_one`
 
 ## Verification Summary

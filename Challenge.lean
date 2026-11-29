@@ -132,14 +132,7 @@ theorem minimaxVal_intervalsNonEmpty (m : ℕ) (hm : 1 ≤ m) :
     minimaxVal (intervalsNonEmpty m) = closedForm m - (1 / 2 : ℚ) ^ m := by
   sorry
 
-/-- Theorem 4 (Calibration at `m = 5`): Verifies exact values `63/32` (with empty interval,
-strictly exceeding the midpoint split `61/32`) and `31/16` (nonempty intervals). -/
-theorem intervals_calibration_five :
-    minimaxVal (intervalsWithEmpty 5) = 63 / 32 ∧
-    minimaxVal (intervalsNonEmpty 5) = 31 / 16 := by
-  sorry
-
-/-- Theorem 5 (Powers of Two): Along `m = 2^p - 1` (`p ≥ 1`), the closed form simplifies to
+/-- Theorem 4 (Powers of Two): Along `m = 2^p - 1` (`p ≥ 1`), the closed form simplifies to
 `p - 2 * ∑_{j=1}^p 2^{-2^j}`, with gap converging to `2 * ∑_{j=1}^∞ 2^{-2^j} ≈ 0.632843 < 0.64`. -/
 theorem closedForm_pow2_sub_one (p : ℕ) (hp : 1 ≤ p) :
     closedForm (2 ^ p - 1) = (p : ℚ) - 2 * ∑ j ∈ Finset.Icc 1 p, (1 / 2 : ℚ) ^ (2 ^ j) := by
